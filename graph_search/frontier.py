@@ -6,18 +6,19 @@ class Queue:
         self.queue = deque()
         
     def enqueue(self, node):
-        pass
+        self.queue.append(node)
     
     def dequeue(self):
-        pass
+        item = self.queue.popleft()
+        return item
     
     def is_empty(self):
-        pass
+       return not bool(self.queue)
     
     def size(self):
-        pass
+        return len(self.queue)
     
     def peek(self):
-        pass
+        return self.queue[0]
     
     
