@@ -2,6 +2,7 @@ from collections import deque
 import timeit
 import statistics
 import pandas as pd
+import matplotlib as plt
 
 
 def timing(function):
@@ -54,11 +55,11 @@ lq_df = pd.DataFrame(list(lq.items()), columns=['Input Size', 'List time'])
 deq_df = pd.DataFrame(list(deq.items()), columns=['Input Size', 'Deque time'])
 
 results = pd.merge(lq_df, deq_df, on='Input Size')
-results['Timed Saved'] = results['List time'] - results['Deque time']
+results['Time Saved'] = results['List time'] - results['Deque time']
 results['Speedup'] = results['List time']/results['Deque time']
-results['Runtime Reduction (%)'] = results['Speedup'] * 100
+results['Runtime Reduction (%)'] = (results['Time Saved']/results['List time']) * 100
 
-print(results)
+print(results.to_string(index=False))
 
 
 
