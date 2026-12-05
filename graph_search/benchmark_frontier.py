@@ -12,12 +12,14 @@ def timing(function):
     
     for size in sizes:
         
+        print(size)
+        
         list_times = timeit.repeat(
             lambda: function(size),
             repeat = 7,
             number= 10
         )
-        print(size)
+       
         list_median = statistics.median(list_times)/10
         timing_list[size] = list_median
     
@@ -52,7 +54,10 @@ lq_df = pd.DataFrame(list(lq.items()), columns=['Input Size', 'List time'])
 deq_df = pd.DataFrame(list(deq.items()), columns=['Input Size', 'Deque time'])
 
 results = pd.merge(lq_df, deq_df, on='Input Size')
-results['Speedup'] = results['List time'] - results['Deque time']
+results['Timed Saved'] = results['List time'] - results['Deque time']
+results['Speedup'] = results['List time']/results['Deque time']
+results['Runtime Reduction (%)'] = results['Speedup'] * 100
+
 print(results)
 
 
