@@ -1,10 +1,12 @@
 from collections import deque
 import timeit
 import statistics
+import pandas as pd
 
 
 def timing(function):
     sizes = [100, 1000, 10000, 20000, 50000, 100000]
+    
     
     timing_list = {}
     
@@ -43,8 +45,20 @@ def deque_queue(n):
         queue.popleft()
         
 
-# timing(list_queue)
-timing(deque_queue)
+lq = timing(list_queue)
+deq = timing(deque_queue)
+
+lq_df = pd.DataFrame(list(lq.items()), columns=['Input Size', 'List time'])
+deq_df = pd.DataFrame(list(deq.items()), columns=['Input Size', 'Deque time'])
+
+results = pd.merge(lq_df, deq_df, on='Input Size')
+results['Speedup'] = results['List time'] - results['Deque time']
+print(results)
+
+
+
+
+
         
     
     
