@@ -2,7 +2,7 @@ from collections import deque
 import timeit
 import statistics
 import pandas as pd
-import matplotlib as plt
+import matplotlib.pyplot as plt
 
 
 def timing(function):
@@ -59,11 +59,40 @@ results['Time Saved'] = results['List time'] - results['Deque time']
 results['Speedup'] = results['List time']/results['Deque time']
 results['Runtime Reduction (%)'] = (results['Time Saved']/results['List time']) * 100
 
-print(results.to_string(index=False))
+# print(results.to_string(index=False))
 
+"""Standard Plot"""
+fig, ax = plt.subplots(figsize = (8, 4))
 
+lq_df.plot(x = 'Input Size', y= 'List time', ax=ax, label= 'List Queue', marker= 'o')
+deq_df.plot(x = 'Input Size', y= 'Deque time', ax=ax,  label= 'Deque Queue', marker= 'o')
 
+ax.set_title("Comparison between List Queue and Deque Queue")
+ax.set_xlabel("Input Size (n)")
+ax.set_ylabel("Execution Time (seconds)")
+ax.grid(True)
 
+fig.tight_layout()
+fig.savefig('queue_comparison.png', dpi = 300)
+
+# plt.show()
+
+"""Log-Log Plot"""
+
+fig, ax = plt.subplots(figsize=(8,4))
+
+ax.loglog(lq_df['Input Size'], lq_df['List time'], marker= 'o', label= "List Queue")
+ax.loglog(deq_df['Input Size'], deq_df['Deque time'], marker= 'o', label= "Deque Queue")
+ax.set_title("Comparison between List Queue and Deque Queue (Log)")
+ax.set_xlabel('Input Size (n)')
+ax.set_ylabel('Execution Time (seconds)')
+ax.legend()
+ax.grid(True, which='both', alpha=0.3)
+
+fig.tight_layout()
+fig.savefig('queue_comparison_log.png', dpi = 300)
+
+plt.show()
 
         
     
